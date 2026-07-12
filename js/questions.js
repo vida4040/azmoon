@@ -2,366 +2,408 @@ const QUESTION_BANK = {
   russian: {
     russian: [
       {
-        id: "ru-01",
-        prompt: "Выберите правильный вариант: Я ___ в университет каждый день.",
-        options: ["иду", "еду", "хожу", "ходил"],
-        answerIndex: 2,
-        explanation: "For repeated action with 'каждый день', 'хожу' is the natural choice."
-      },
-      {
-        id: "ru-02",
-        prompt: "Какой падеж нужен после предлога 'без'?",
-        options: ["Именительный", "Родительный", "Дательный", "Творительный"],
-        answerIndex: 1,
-        explanation: "The preposition 'без' requires the genitive case: без книги, без воды."
-      },
-      {
-        id: "ru-03",
-        prompt: "Выберите правильную форму: У меня нет ___ тетради.",
-        options: ["новая", "новой", "новую", "новым"],
-        answerIndex: 1,
-        explanation: "After 'нет', genitive case is used: нет новой тетради."
-      },
-      {
-        id: "ru-04",
-        prompt: "Что означает слово 'общежитие'?",
-        options: ["library", "dormitory", "classroom", "canteen"],
-        answerIndex: 1,
-        explanation: "'Общежитие' means dormitory/student residence."
-      },
-      {
-        id: "ru-05",
-        prompt: "Выберите правильный вариант: Студенты готовятся ___ экзамену.",
-        options: ["к", "на", "в", "с"],
+        id: "ru-mcq-01",
+        type: "mcq",
+        difficulty: "B1",
+        points: 1,
+        prompt: "Выберите грамматически правильное продолжение: Несмотря на сильный дождь, студенты ___ на практическое занятие вовремя.",
+        options: ["пришли", "придут", "приходят", "приходили"],
         answerIndex: 0,
-        explanation: "The phrase is 'готовиться к экзамену'."
+        explanation: "Событие завершилось в прошлом, поэтому нужна форма прошедшего времени совершенного вида: пришли."
       },
       {
-        id: "ru-06",
-        prompt: "Найдите антоним слова 'трудный'.",
-        options: ["сложный", "лёгкий", "важный", "быстрый"],
+        id: "ru-mcq-02",
+        type: "mcq",
+        difficulty: "B1",
+        points: 1,
+        prompt: "Какой падеж нужен в предложении: Преподаватель объяснил правило ___ новым студентам.",
+        options: ["родительный", "дательный", "винительный", "творительный"],
         answerIndex: 1,
-        explanation: "The antonym of 'трудный' is 'лёгкий'."
+        explanation: "Кому объяснил? новым студентам. Это дательный падеж."
       },
       {
-        id: "ru-07",
-        prompt: "Выберите правильное окончание: Мы живём в больш___ городе.",
-        options: ["ой", "ом", "ого", "ому"],
+        id: "ru-fill-01",
+        type: "fill",
+        difficulty: "B1+",
+        points: 1,
+        prompt: "Заполните пропуск правильной формой слова: У меня нет ___ времени на подготовку. (свободный)",
+        acceptedAnswers: ["свободного"],
+        explanation: "После 'нет' употребляется родительный падеж: свободного времени."
+      },
+      {
+        id: "ru-fill-02",
+        type: "fill",
+        difficulty: "B1+",
+        points: 1,
+        prompt: "Заполните пропуск: После лекции мы пошли ___ библиотеку, чтобы взять учебник.",
+        acceptedAnswers: ["в"],
+        explanation: "Направление движения внутрь места выражается предлогом 'в'."
+      },
+      {
+        id: "ru-essay-01",
+        type: "essay",
+        difficulty: "B2",
+        points: 4,
+        prompt: "Напишите 5-7 предложений на тему: почему иностранному студенту важно уметь задавать вопросы преподавателю?",
+        rubric: [
+          "Есть четкая основная мысль.",
+          "Использованы связки: потому что, поэтому, кроме того.",
+          "Ошибки не мешают пониманию текста."
+        ],
+        explanation: "Ответ проверяется по смыслу, связности и грамматической точности."
+      },
+      {
+        id: "ru-multipart-01",
+        type: "multipart",
+        difficulty: "B2",
+        points: 4,
+        prompt: "Прочитайте мини-текст и выполните задания: Студент опоздал на консультацию, потому что перепутал расписание. Преподаватель попросил его заранее проверять объявления в личном кабинете.",
+        parts: [
+          {
+            label: "A",
+            type: "mcq",
+            prompt: "Почему студент опоздал?",
+            options: ["Он заболел", "Он перепутал расписание", "Он не нашел аудиторию", "Он не подготовился"],
+            answerIndex: 1
+          },
+          {
+            label: "B",
+            type: "fill",
+            prompt: "Заполните пропуск: Преподаватель попросил студента проверять ___.",
+            acceptedAnswers: ["объявления", "объявления в личном кабинете"]
+          },
+          {
+            label: "C",
+            type: "essay",
+            prompt: "Коротко объясните, что должен сделать студент, чтобы такая ситуация не повторилась."
+          }
+        ],
+        explanation: "Задание проверяет понимание текста, лексику и умение формулировать вывод."
+      },
+      {
+        id: "ru-mcq-03",
+        type: "mcq",
+        difficulty: "B2",
+        points: 1,
+        prompt: "Выберите вариант с правильным управлением глагола.",
+        options: ["интересоваться о медицине", "готовиться к экзамену", "пользоваться учебника", "зависеть от преподавателю"],
         answerIndex: 1,
-        explanation: "After 'в' for location, prepositional case is used: в большом городе."
+        explanation: "Правильно: готовиться к экзамену."
       },
       {
-        id: "ru-08",
-        prompt: "Какой вариант является прошедшим временем глагола 'читать'?",
-        options: ["читаю", "читал", "прочитаю", "читай"],
-        answerIndex: 1,
-        explanation: "'Читал' is the past tense form."
-      },
-      {
-        id: "ru-09",
-        prompt: "Выберите правильный вопрос к ответу: 'Я из Ирана.'",
-        options: ["Куда ты?", "Откуда ты?", "Где ты?", "Когда ты?"],
-        answerIndex: 1,
-        explanation: "'Откуда ты?' means 'Where are you from?'"
-      },
-      {
-        id: "ru-10",
-        prompt: "Выберите правильный вариант: После занятий я пошёл ___ библиотеку.",
-        options: ["в", "на", "из", "у"],
-        answerIndex: 0,
-        explanation: "Direction to a place commonly uses 'в': пошёл в библиотеку."
+        id: "ru-fill-03",
+        type: "fill",
+        difficulty: "B2",
+        points: 1,
+        prompt: "Преобразуйте: 'Я прочитал статью.' -> 'Статья ___ мной.'",
+        acceptedAnswers: ["прочитана"],
+        explanation: "Нужна краткая форма страдательного причастия: статья прочитана мной."
       }
     ]
   },
   chemistry: {
     english: [
       {
-        id: "ch-en-01",
-        prompt: "Which particle has a negative electric charge?",
-        options: ["Proton", "Neutron", "Electron", "Nucleus"],
+        id: "ch-en-mcq-01",
+        type: "mcq",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "A buffer solution contains CH3COOH and CH3COONa. What happens when a small amount of HCl is added?",
+        options: ["pH sharply increases", "pH sharply decreases", "CH3COO- consumes added H+", "Water is completely ionized"],
         answerIndex: 2,
-        explanation: "An electron carries a negative charge."
+        explanation: "The conjugate base acetate reacts with added H+, reducing the pH change."
       },
       {
-        id: "ch-en-02",
-        prompt: "What is the chemical formula of water?",
-        options: ["CO2", "H2O", "O2", "NaCl"],
+        id: "ch-en-fill-01",
+        type: "fill",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "Complete the equilibrium expression for N2 + 3H2 ⇌ 2NH3: Kc = [NH3]^2 / (____).",
+        acceptedAnswers: ["[N2][H2]^3", "[N2] [H2]^3", "N2 H2^3"],
+        explanation: "Reactant concentrations appear in the denominator with stoichiometric powers."
+      },
+      {
+        id: "ch-en-mcq-02",
+        type: "mcq",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "Which statement best explains why the first ionization energy of oxygen is lower than nitrogen?",
+        options: ["Oxygen has fewer protons", "Oxygen has paired electrons causing repulsion", "Nitrogen has a larger radius", "Oxygen has no p orbitals"],
         answerIndex: 1,
-        explanation: "Water contains two hydrogen atoms and one oxygen atom: H2O."
+        explanation: "Paired electrons in one 2p orbital of oxygen repel each other, making removal easier than in nitrogen."
       },
       {
-        id: "ch-en-03",
-        prompt: "Which of the following is an acid?",
-        options: ["NaOH", "HCl", "KOH", "CaCO3"],
+        id: "ch-en-multipart-01",
+        type: "multipart",
+        difficulty: "Advanced",
+        points: 5,
+        prompt: "A 25.0 mL sample of HCl is titrated with 0.100 M NaOH. The equivalence point is reached after 18.5 mL of NaOH.",
+        parts: [
+          {
+            label: "A",
+            type: "fill",
+            prompt: "Calculate moles of NaOH used.",
+            acceptedAnswers: ["0.00185", "1.85e-3", "1.85×10^-3"]
+          },
+          {
+            label: "B",
+            type: "mcq",
+            prompt: "At equivalence, moles of HCl are:",
+            options: ["less than NaOH", "equal to NaOH", "twice NaOH", "zero before reaction"],
+            answerIndex: 1
+          },
+          {
+            label: "C",
+            type: "essay",
+            prompt: "Show how you would calculate the molarity of HCl from these data."
+          }
+        ],
+        explanation: "Strong acid and strong base react in a 1:1 mole ratio."
+      },
+      {
+        id: "ch-en-essay-01",
+        type: "essay",
+        difficulty: "Advanced",
+        points: 4,
+        prompt: "Explain, using collision theory, why increasing temperature usually increases reaction rate.",
+        rubric: [
+          "Mentions higher kinetic energy.",
+          "Mentions more successful collisions.",
+          "Connects energy to activation energy."
+        ],
+        explanation: "A complete answer links temperature, kinetic energy, collision frequency and activation energy."
+      },
+      {
+        id: "ch-en-mcq-03",
+        type: "mcq",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "For the reaction 2SO2 + O2 ⇌ 2SO3, increasing pressure favors:",
+        options: ["reactants", "products", "no side", "only oxygen"],
         answerIndex: 1,
-        explanation: "Hydrochloric acid is HCl."
+        explanation: "The product side has fewer gas moles, so higher pressure favors SO3."
       },
       {
-        id: "ch-en-04",
-        prompt: "The pH of a neutral solution at 25°C is approximately:",
-        options: ["1", "7", "10", "14"],
-        answerIndex: 1,
-        explanation: "Pure water is neutral and has a pH near 7 at 25°C."
+        id: "ch-en-fill-02",
+        type: "fill",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "Name the hybridization of carbon in CO2.",
+        acceptedAnswers: ["sp"],
+        explanation: "CO2 is linear around carbon, so carbon is sp hybridized."
       },
       {
-        id: "ch-en-05",
-        prompt: "Which bond usually forms between a metal and a non-metal?",
-        options: ["Ionic bond", "Hydrogen bond", "Metallic bond", "Peptide bond"],
-        answerIndex: 0,
-        explanation: "Metal + non-metal combinations commonly form ionic bonds."
-      },
-      {
-        id: "ch-en-06",
-        prompt: "What is the molar mass of CO2?",
-        options: ["28 g/mol", "32 g/mol", "44 g/mol", "56 g/mol"],
-        answerIndex: 2,
-        explanation: "Carbon is 12 and two oxygens are 32, so CO2 is 44 g/mol."
-      },
-      {
-        id: "ch-en-07",
-        prompt: "Which element has the symbol Na?",
-        options: ["Nitrogen", "Sodium", "Neon", "Nickel"],
-        answerIndex: 1,
-        explanation: "Na is the symbol for sodium."
-      },
-      {
-        id: "ch-en-08",
-        prompt: "Oxidation is generally described as:",
-        options: ["Gain of electrons", "Loss of electrons", "Gain of neutrons", "Loss of protons"],
-        answerIndex: 1,
-        explanation: "Oxidation is loss of electrons. Reduction is gain of electrons."
-      },
-      {
-        id: "ch-en-09",
-        prompt: "Which gas is released when an acid reacts with a carbonate?",
-        options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"],
-        answerIndex: 2,
-        explanation: "Acid + carbonate produces salt, water, and carbon dioxide."
-      },
-      {
-        id: "ch-en-10",
-        prompt: "How many atoms are in one molecule of methane, CH4?",
-        options: ["2", "4", "5", "6"],
-        answerIndex: 2,
-        explanation: "CH4 has 1 carbon atom and 4 hydrogen atoms, total 5 atoms."
+        id: "ch-en-essay-02",
+        type: "essay",
+        difficulty: "Advanced",
+        points: 4,
+        prompt: "Compare ionic and covalent bonding in terms of electron transfer/sharing and typical physical properties.",
+        explanation: "The expected answer distinguishes electron transfer from sharing and mentions melting point/conductivity patterns."
       }
     ],
     russian: [
       {
-        id: "ch-ru-01",
-        prompt: "Какая частица имеет отрицательный электрический заряд?",
-        options: ["Протон", "Нейтрон", "Электрон", "Ядро"],
+        id: "ch-ru-mcq-01",
+        type: "mcq",
+        difficulty: "Сложный",
+        points: 1,
+        prompt: "Буферный раствор содержит CH3COOH и CH3COONa. Что происходит при добавлении небольшого количества HCl?",
+        options: ["pH резко растет", "pH резко падает", "CH3COO- связывает H+", "Полностью ионизируется вода"],
         answerIndex: 2,
-        explanation: "Электрон имеет отрицательный заряд."
+        explanation: "Ацетат-ион связывает добавленные ионы H+, поэтому pH меняется незначительно."
       },
       {
-        id: "ch-ru-02",
-        prompt: "Какова химическая формула воды?",
-        options: ["CO2", "H2O", "O2", "NaCl"],
-        answerIndex: 1,
-        explanation: "Вода состоит из двух атомов водорода и одного атома кислорода: H2O."
+        id: "ch-ru-fill-01",
+        type: "fill",
+        difficulty: "Сложный",
+        points: 1,
+        prompt: "Заполните выражение равновесия для N2 + 3H2 ⇌ 2NH3: Kc = [NH3]^2 / (____).",
+        acceptedAnswers: ["[N2][H2]^3", "[N2] [H2]^3", "N2 H2^3"],
+        explanation: "Концентрации реагентов стоят в знаменателе со степенями по коэффициентам."
       },
       {
-        id: "ch-ru-03",
-        prompt: "Какое из веществ является кислотой?",
-        options: ["NaOH", "HCl", "KOH", "CaCO3"],
-        answerIndex: 1,
-        explanation: "HCl — это соляная кислота."
+        id: "ch-ru-multipart-01",
+        type: "multipart",
+        difficulty: "Сложный",
+        points: 5,
+        prompt: "25,0 мл HCl титруют раствором NaOH 0,100 М. Точка эквивалентности достигнута после 18,5 мл NaOH.",
+        parts: [
+          {
+            label: "A",
+            type: "fill",
+            prompt: "Рассчитайте количество вещества NaOH.",
+            acceptedAnswers: ["0.00185", "1.85e-3", "1,85e-3"]
+          },
+          {
+            label: "B",
+            type: "mcq",
+            prompt: "В точке эквивалентности количество HCl:",
+            options: ["меньше NaOH", "равно NaOH", "в два раза больше NaOH", "равно нулю до реакции"],
+            answerIndex: 1
+          },
+          {
+            label: "C",
+            type: "essay",
+            prompt: "Покажите ход расчета молярности HCl."
+          }
+        ],
+        explanation: "Сильная кислота и сильное основание реагируют в соотношении 1:1."
       },
       {
-        id: "ch-ru-04",
-        prompt: "pH нейтрального раствора при 25°C примерно равен:",
-        options: ["1", "7", "10", "14"],
-        answerIndex: 1,
-        explanation: "Нейтральная среда имеет pH около 7."
-      },
-      {
-        id: "ch-ru-05",
-        prompt: "Какая связь обычно образуется между металлом и неметаллом?",
-        options: ["Ионная", "Водородная", "Металлическая", "Пептидная"],
-        answerIndex: 0,
-        explanation: "Металлы и неметаллы часто образуют ионную связь."
-      },
-      {
-        id: "ch-ru-06",
-        prompt: "Чему равна молярная масса CO2?",
-        options: ["28 г/моль", "32 г/моль", "44 г/моль", "56 г/моль"],
-        answerIndex: 2,
-        explanation: "12 + 16×2 = 44 г/моль."
-      },
-      {
-        id: "ch-ru-07",
-        prompt: "Какой элемент имеет символ Na?",
-        options: ["Азот", "Натрий", "Неон", "Никель"],
-        answerIndex: 1,
-        explanation: "Na — химический символ натрия."
-      },
-      {
-        id: "ch-ru-08",
-        prompt: "Окисление обычно означает:",
-        options: ["Присоединение электронов", "Потерю электронов", "Присоединение нейтронов", "Потерю протонов"],
-        answerIndex: 1,
-        explanation: "Окисление — это потеря электронов."
-      },
-      {
-        id: "ch-ru-09",
-        prompt: "Какой газ выделяется при реакции кислоты с карбонатом?",
-        options: ["Кислород", "Водород", "Углекислый газ", "Азот"],
-        answerIndex: 2,
-        explanation: "Кислота + карбонат дают соль, воду и CO2."
-      },
-      {
-        id: "ch-ru-10",
-        prompt: "Сколько атомов в одной молекуле метана CH4?",
-        options: ["2", "4", "5", "6"],
-        answerIndex: 2,
-        explanation: "CH4 содержит 1 атом углерода и 4 атома водорода, всего 5."
+        id: "ch-ru-essay-01",
+        type: "essay",
+        difficulty: "Сложный",
+        points: 4,
+        prompt: "Объясните с точки зрения теории столкновений, почему повышение температуры обычно увеличивает скорость реакции.",
+        explanation: "Нужно связать температуру, кинетическую энергию, число эффективных столкновений и энергию активации."
       }
     ]
   },
   biology: {
     english: [
       {
-        id: "bio-en-01",
-        prompt: "Which organelle is the main site of cellular respiration?",
-        options: ["Nucleus", "Mitochondrion", "Ribosome", "Golgi apparatus"],
+        id: "bio-en-mcq-01",
+        type: "mcq",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "A cell with high protein secretion activity would be expected to have especially abundant:",
+        options: ["Smooth ER only", "Rough ER and Golgi apparatus", "Centrioles only", "Cell wall and chloroplasts"],
         answerIndex: 1,
-        explanation: "Mitochondria are the main site of aerobic cellular respiration."
+        explanation: "Secreted proteins are synthesized on rough ER and processed through the Golgi apparatus."
       },
       {
-        id: "bio-en-02",
-        prompt: "DNA is mainly located in which part of a eukaryotic cell?",
-        options: ["Nucleus", "Cell wall", "Cytoplasm only", "Vacuole"],
-        answerIndex: 0,
-        explanation: "In eukaryotic cells, most DNA is found in the nucleus."
+        id: "bio-en-fill-01",
+        type: "fill",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "Fill in the blank: The enzyme that synthesizes RNA from a DNA template is RNA ____.",
+        acceptedAnswers: ["polymerase"],
+        explanation: "RNA polymerase catalyzes transcription."
       },
       {
-        id: "bio-en-03",
-        prompt: "Which blood cells transport oxygen?",
-        options: ["White blood cells", "Platelets", "Red blood cells", "Plasma cells"],
-        answerIndex: 2,
-        explanation: "Red blood cells carry oxygen using hemoglobin."
+        id: "bio-en-multipart-01",
+        type: "multipart",
+        difficulty: "Advanced",
+        points: 5,
+        prompt: "In a monohybrid cross, a heterozygous tall pea plant (Tt) is crossed with another heterozygous tall plant (Tt).",
+        parts: [
+          {
+            label: "A",
+            type: "mcq",
+            prompt: "What is the expected genotype ratio?",
+            options: ["1 TT : 2 Tt : 1 tt", "3 tall : 1 short", "1 Tt : 1 tt", "all TT"],
+            answerIndex: 0
+          },
+          {
+            label: "B",
+            type: "fill",
+            prompt: "What percentage of offspring are expected to be short if t is recessive?",
+            acceptedAnswers: ["25", "25%", "twenty five percent"]
+          },
+          {
+            label: "C",
+            type: "essay",
+            prompt: "Briefly explain why a recessive phenotype appears only in tt offspring."
+          }
+        ],
+        explanation: "A Tt x Tt cross gives 1:2:1 genotype ratio and 3:1 phenotype ratio."
       },
       {
-        id: "bio-en-04",
-        prompt: "Photosynthesis primarily occurs in:",
-        options: ["Mitochondria", "Chloroplasts", "Ribosomes", "Lysosomes"],
+        id: "bio-en-essay-01",
+        type: "essay",
+        difficulty: "Advanced",
+        points: 4,
+        prompt: "Explain how natural selection can change allele frequencies in a population over several generations.",
+        rubric: [
+          "Mentions heritable variation.",
+          "Connects fitness to survival/reproduction.",
+          "Explains change across generations."
+        ],
+        explanation: "The key idea is differential reproductive success of heritable traits."
+      },
+      {
+        id: "bio-en-mcq-02",
+        type: "mcq",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "During which phase of meiosis do homologous chromosomes separate?",
+        options: ["Prophase I", "Anaphase I", "Anaphase II", "Telophase II"],
         answerIndex: 1,
-        explanation: "Chloroplasts contain chlorophyll and perform photosynthesis."
+        explanation: "Homologous chromosomes separate during anaphase I; sister chromatids separate in anaphase II."
       },
       {
-        id: "bio-en-05",
-        prompt: "A gene is best described as:",
-        options: ["A type of cell", "A segment of DNA", "A blood protein", "A mineral"],
-        answerIndex: 1,
-        explanation: "A gene is a segment of DNA that carries genetic information."
+        id: "bio-en-fill-02",
+        type: "fill",
+        difficulty: "Advanced",
+        points: 1,
+        prompt: "Fill in the blank: The movement of water through a selectively permeable membrane is called ____.",
+        acceptedAnswers: ["osmosis"],
+        explanation: "Osmosis is diffusion of water across a selectively permeable membrane."
       },
       {
-        id: "bio-en-06",
-        prompt: "Which system controls body activities using hormones?",
-        options: ["Digestive system", "Endocrine system", "Respiratory system", "Skeletal system"],
-        answerIndex: 1,
-        explanation: "The endocrine system produces hormones that regulate body functions."
-      },
-      {
-        id: "bio-en-07",
-        prompt: "The basic unit of life is the:",
-        options: ["Atom", "Cell", "Tissue", "Organ"],
-        answerIndex: 1,
-        explanation: "The cell is the smallest structural and functional unit of life."
-      },
-      {
-        id: "bio-en-08",
-        prompt: "Which molecule is the main energy currency of the cell?",
-        options: ["ATP", "DNA", "RNA", "Glucose only"],
-        answerIndex: 0,
-        explanation: "ATP stores and transfers energy for cellular processes."
-      },
-      {
-        id: "bio-en-09",
-        prompt: "Which process produces gametes in humans?",
-        options: ["Mitosis", "Meiosis", "Fermentation", "Diffusion"],
-        answerIndex: 1,
-        explanation: "Meiosis produces sex cells/gametes with half the chromosome number."
-      },
-      {
-        id: "bio-en-10",
-        prompt: "What is the function of enzymes?",
-        options: ["Store genetic information", "Speed up chemical reactions", "Transport oxygen only", "Build bones only"],
-        answerIndex: 1,
-        explanation: "Enzymes act as biological catalysts and speed up reactions."
+        id: "bio-en-essay-02",
+        type: "essay",
+        difficulty: "Advanced",
+        points: 4,
+        prompt: "Describe the relationship between DNA, mRNA, codons and amino acid sequence during protein synthesis.",
+        explanation: "A strong answer follows transcription and translation from DNA information to protein sequence."
       }
     ],
     russian: [
       {
-        id: "bio-ru-01",
-        prompt: "Какая органелла является главным местом клеточного дыхания?",
-        options: ["Ядро", "Митохондрия", "Рибосома", "Аппарат Гольджи"],
+        id: "bio-ru-mcq-01",
+        type: "mcq",
+        difficulty: "Сложный",
+        points: 1,
+        prompt: "В клетке с высокой секрецией белков особенно развиты:",
+        options: ["Только гладкая ЭПС", "Шероховатая ЭПС и аппарат Гольджи", "Только центриоли", "Клеточная стенка и хлоропласты"],
         answerIndex: 1,
-        explanation: "Митохондрии — основное место аэробного клеточного дыхания."
+        explanation: "Секреторные белки синтезируются на шероховатой ЭПС и модифицируются в аппарате Гольджи."
       },
       {
-        id: "bio-ru-02",
-        prompt: "Где в эукариотической клетке главным образом находится ДНК?",
-        options: ["В ядре", "В клеточной стенке", "Только в цитоплазме", "В вакуоли"],
-        answerIndex: 0,
-        explanation: "У эукариот большая часть ДНК находится в ядре."
+        id: "bio-ru-fill-01",
+        type: "fill",
+        difficulty: "Сложный",
+        points: 1,
+        prompt: "Заполните пропуск: фермент, синтезирующий РНК на матрице ДНК, называется РНК-____.",
+        acceptedAnswers: ["полимераза", "полимеразой"],
+        explanation: "Транскрипцию катализирует РНК-полимераза."
       },
       {
-        id: "bio-ru-03",
-        prompt: "Какие клетки крови переносят кислород?",
-        options: ["Лейкоциты", "Тромбоциты", "Эритроциты", "Плазматические клетки"],
-        answerIndex: 2,
-        explanation: "Эритроциты переносят кислород с помощью гемоглобина."
+        id: "bio-ru-multipart-01",
+        type: "multipart",
+        difficulty: "Сложный",
+        points: 5,
+        prompt: "Скрещивают два гетерозиготных высоких растения гороха: Tt x Tt.",
+        parts: [
+          {
+            label: "A",
+            type: "mcq",
+            prompt: "Каково ожидаемое соотношение генотипов?",
+            options: ["1 TT : 2 Tt : 1 tt", "3 высоких : 1 низкое", "1 Tt : 1 tt", "все TT"],
+            answerIndex: 0
+          },
+          {
+            label: "B",
+            type: "fill",
+            prompt: "Какой процент потомства будет низким, если t рецессивен?",
+            acceptedAnswers: ["25", "25%"]
+          },
+          {
+            label: "C",
+            type: "essay",
+            prompt: "Кратко объясните, почему рецессивный признак проявляется только у tt."
+          }
+        ],
+        explanation: "Скрещивание Tt x Tt дает 1:2:1 по генотипу и 3:1 по фенотипу."
       },
       {
-        id: "bio-ru-04",
-        prompt: "Фотосинтез главным образом происходит в:",
-        options: ["Митохондриях", "Хлоропластах", "Рибосомах", "Лизосомах"],
-        answerIndex: 1,
-        explanation: "Хлоропласты содержат хлорофилл и осуществляют фотосинтез."
-      },
-      {
-        id: "bio-ru-05",
-        prompt: "Ген — это:",
-        options: ["Тип клетки", "Участок ДНК", "Белок крови", "Минерал"],
-        answerIndex: 1,
-        explanation: "Ген — это участок ДНК, содержащий наследственную информацию."
-      },
-      {
-        id: "bio-ru-06",
-        prompt: "Какая система регулирует деятельность организма с помощью гормонов?",
-        options: ["Пищеварительная", "Эндокринная", "Дыхательная", "Скелетная"],
-        answerIndex: 1,
-        explanation: "Эндокринная система вырабатывает гормоны."
-      },
-      {
-        id: "bio-ru-07",
-        prompt: "Основная единица жизни — это:",
-        options: ["Атом", "Клетка", "Ткань", "Орган"],
-        answerIndex: 1,
-        explanation: "Клетка — основная структурная и функциональная единица жизни."
-      },
-      {
-        id: "bio-ru-08",
-        prompt: "Какая молекула является основной энергетической валютой клетки?",
-        options: ["АТФ", "ДНК", "РНК", "Только глюкоза"],
-        answerIndex: 0,
-        explanation: "АТФ переносит энергию для клеточных процессов."
-      },
-      {
-        id: "bio-ru-09",
-        prompt: "Какой процесс образует гаметы у человека?",
-        options: ["Митоз", "Мейоз", "Брожение", "Диффузия"],
-        answerIndex: 1,
-        explanation: "Мейоз образует половые клетки с половинным набором хромосом."
-      },
-      {
-        id: "bio-ru-10",
-        prompt: "Какова функция ферментов?",
-        options: ["Хранить наследственную информацию", "Ускорять химические реакции", "Только переносить кислород", "Только строить кости"],
-        answerIndex: 1,
-        explanation: "Ферменты являются биологическими катализаторами."
+        id: "bio-ru-essay-01",
+        type: "essay",
+        difficulty: "Сложный",
+        points: 4,
+        prompt: "Объясните, как естественный отбор может изменять частоты аллелей в популяции за несколько поколений.",
+        explanation: "Нужно указать наследственную изменчивость, приспособленность и различие в размножении."
       }
     ]
   }

@@ -30,8 +30,8 @@
           </p>
 
           <div class="hero-badges">
-            <span>روسی، شیمی، زیست</span>
-            <span>مدت آزمون برحسب دقیقه</span>
+            <span>تستی، جاخالی، تشریحی</span>
+            <span>نمایش چند سؤال در یک صفحه</span>
             <span>گزارش نهایی و پاسخ‌نامه</span>
           </div>
         </div>
@@ -40,15 +40,15 @@
           <div class="board-title">مشخصات آزمون نمونه</div>
           <div class="board-row">
             <span>تعداد پیش‌فرض</span>
-            <strong>۵ سؤال</strong>
+            <strong>۶ سؤال</strong>
           </div>
           <div class="board-row">
             <span>زمان پیش‌فرض</span>
-            <strong>۳۰ دقیقه</strong>
+            <strong>۴۵ دقیقه</strong>
           </div>
           <div class="board-row">
             <span>ظرفیت بانک سؤال</span>
-            <strong>۱۰ سؤال برای هر بخش</strong>
+            <strong>بانک ترکیبی</strong>
           </div>
           <div class="board-note">مناسب برای تمرین شرایط آزمون ورودی دانشگاه</div>
         </aside>
@@ -106,12 +106,65 @@
           </div>
         </section>
 
-        <section class="setup-card">
+        <section class="setup-card wide-card">
           <div class="section-title compact-title">
             <span>۳</span>
             <div>
+              <h2>نوع و نمایش سؤال‌ها</h2>
+              <p>مشخص کنید آزمون از چه نوع سؤال‌هایی ساخته شود و در صفحه آزمون چطور نمایش داده شود.</p>
+            </div>
+          </div>
+
+          <div class="exam-preferences">
+            <div class="field-stack">
+              <label>نمایش سؤال‌ها</label>
+              <div class="language-switch" role="radiogroup" aria-label="حالت نمایش سؤال‌ها">
+                <label class="pill-option">
+                  <input type="radio" name="pageMode" value="single" />
+                  یک سؤال در صفحه
+                </label>
+                <label class="pill-option active">
+                  <input type="radio" name="pageMode" value="multiple" checked />
+                  چند سؤال در صفحه
+                </label>
+              </div>
+            </div>
+
+            <div class="field-stack">
+              <label>نوع سؤال‌های آزمون</label>
+              <div class="type-filter-grid" aria-label="انتخاب نوع سؤال‌ها">
+                <label class="type-option active">
+                  <input type="checkbox" name="questionTypes" value="mcq" checked />
+                  <strong>تستی</strong>
+                  <span>گزینه‌ای با نمره خودکار</span>
+                </label>
+                <label class="type-option active">
+                  <input type="checkbox" name="questionTypes" value="fill" checked />
+                  <strong>جاخالی</strong>
+                  <span>پاسخ کوتاه و قابل بررسی خودکار</span>
+                </label>
+                <label class="type-option active">
+                  <input type="checkbox" name="questionTypes" value="essay" checked />
+                  <strong>تشریحی</strong>
+                  <span>نیازمند بررسی آموزشی</span>
+                </label>
+                <label class="type-option active">
+                  <input type="checkbox" name="questionTypes" value="multipart" checked />
+                  <strong>چند بخشی</strong>
+                  <span>ترکیب چند زیرسؤال در یک سؤال</span>
+                </label>
+              </div>
+              <small id="questionTypeHint" class="field-hint">همه نوع سؤال‌ها فعال هستند.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="setup-card">
+          <div class="section-title compact-title">
+            <span>۴</span>
+            <div>
               <h2>تنظیمات آزمون</h2>
-              <p>تعداد سؤال بین ۰ تا ۱۰ و زمان آزمون برحسب دقیقه تنظیم می‌شود.</p>
+              <p>تعداد سؤال و زمان آزمون برحسب دقیقه تنظیم می‌شود.</p>
             </div>
           </div>
 
@@ -119,32 +172,32 @@
             <label for="questionCount">تعداد سؤال</label>
             <div class="number-control">
               <button type="button" data-step="-1" data-target="questionCount" aria-label="کم کردن تعداد سؤال">−</button>
-              <input id="questionCount" name="questionCount" type="number" min="0" max="10" value="5" />
+              <input id="questionCount" name="questionCount" type="number" min="1" max="8" value="6" />
               <button type="button" data-step="1" data-target="questionCount" aria-label="زیاد کردن تعداد سؤال">+</button>
             </div>
-            <small class="field-hint">پیش‌فرض: ۵ سؤال</small>
+            <small id="questionCountHint" class="field-hint">ترکیبی از تستی و غیرتستی</small>
           </div>
 
           <div class="field-stack">
             <label for="examTime">مدت آزمون به دقیقه</label>
             <div class="number-control">
               <button type="button" data-step="-5" data-target="examTime" aria-label="کم کردن زمان آزمون">−</button>
-              <input id="examTime" name="examTime" type="number" min="1" max="180" value="30" />
+              <input id="examTime" name="examTime" type="number" min="5" max="180" value="45" />
               <button type="button" data-step="5" data-target="examTime" aria-label="زیاد کردن زمان آزمون">+</button>
             </div>
-            <small class="field-hint">پیش‌فرض: ۳۰ دقیقه</small>
+            <small class="field-hint">پیش‌فرض: ۴۵ دقیقه</small>
           </div>
         </section>
 
         <section class="setup-card start-card">
           <div>
             <h2>شروع آزمون ورودی</h2>
-            <p>پس از شروع، زمان آزمون فعال می‌شود. در پایان، نمره، وضعیت پاسخ‌ها و پاسخ صحیح هر سؤال نمایش داده خواهد شد.</p>
+            <p>پس از شروع، چند سؤال همزمان مثل دفترچه آزمون نمایش داده می‌شود. پاسخ‌های تستی و جاخالی خودکار بررسی می‌شوند و تشریحی‌ها برای بررسی جداگانه مشخص می‌شوند.</p>
           </div>
           <ul class="policy-list">
-            <li>امکان انتخاب گزینه و تغییر پاسخ وجود دارد.</li>
+            <li>امکان پاسخ به چند سؤال در یک صفحه وجود دارد.</li>
+            <li>بانک سؤال شامل تستی، جاخالی، تشریحی و چندقسمتی است.</li>
             <li>بعد از پایان زمان، آزمون خودکار ثبت می‌شود.</li>
-            <li>گزارش نهایی شامل پاسخ درست و توضیح کوتاه است.</li>
           </ul>
           <button class="primary-button" type="submit">ورود به آزمون</button>
         </section>
@@ -155,17 +208,17 @@
       <header class="exam-topbar">
         <div>
           <span id="examMeta" class="eyebrow"></span>
-          <h2>آزمون ورودی دانشگاه در حال اجراست</h2>
+          <h2>دفترچه آزمون ورودی دانشگاه</h2>
         </div>
         <div class="timer-box" aria-live="polite">
           <span>زمان باقی‌مانده</span>
-          <strong id="timerText">30:00</strong>
+          <strong id="timerText">45:00</strong>
         </div>
       </header>
 
       <div class="progress-wrap">
         <div class="progress-info">
-          <span id="progressText">سؤال ۱ از ۵</span>
+          <span id="progressText">۶ سؤال در دفترچه</span>
           <span id="answeredText">۰ پاسخ داده شده</span>
         </div>
         <div class="progress-track">
@@ -173,19 +226,26 @@
         </div>
       </div>
 
-      <article class="question-card">
-        <div class="question-head">
-          <span id="questionTag" class="question-tag"></span>
-          <span id="questionNumber" class="question-number"></span>
-        </div>
-        <h3 id="questionText"></h3>
-        <div id="optionsList" class="options-list"></div>
-      </article>
+      <div class="exam-layout">
+        <aside class="exam-sidebar" aria-label="وضعیت سؤال‌ها">
+          <div class="sidebar-title">وضعیت دفترچه</div>
+          <div id="questionNavigator" class="question-navigator"></div>
+          <div class="legend-list">
+            <span><i class="legend-dot answered"></i>پاسخ‌دار</span>
+            <span><i class="legend-dot review"></i>نیازمند بررسی</span>
+            <span><i class="legend-dot empty"></i>بدون پاسخ</span>
+          </div>
+        </aside>
+        <section id="questionsList" class="questions-list" aria-label="سؤال‌های آزمون"></section>
+      </div>
 
       <footer class="exam-actions">
-        <button id="prevButton" class="secondary-button" type="button">سؤال قبلی</button>
-        <div class="action-group">
+        <div id="singleQuestionActions" class="single-question-actions hidden">
+          <button id="prevButton" class="secondary-button" type="button">سؤال قبلی</button>
           <button id="nextButton" class="secondary-button" type="button">سؤال بعدی</button>
+        </div>
+        <div class="submit-actions">
+          <span class="exam-note">قبل از ثبت نهایی، وضعیت شماره سؤال‌ها را بررسی کنید.</span>
           <button id="submitButton" class="primary-button" type="button">ثبت نهایی آزمون</button>
         </div>
       </footer>
@@ -216,6 +276,10 @@
         <div class="stat-card">
           <span>بدون پاسخ</span>
           <strong id="emptyCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>نیازمند بررسی</span>
+          <strong id="reviewRequiredCount">0</strong>
         </div>
         <div class="stat-card">
           <span>زمان مصرف‌شده</span>
